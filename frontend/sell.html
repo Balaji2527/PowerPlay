@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell on PowerPlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white font-sans">
+    <nav class="bg-secondary text-white px-4 py-3 flex justify-between items-center">
+        <a href="/index.html" class="text-2xl font-bold">Power<span class="text-primary">Play</span></a>
+        <div class="space-x-4 text-sm font-bold">
+            <a href="#" class="hover:underline">Start Selling</a>
+            <a href="#" class="hover:underline">Pricing</a>
+            <a href="#" class="hover:underline">Learn</a>
+        </div>
+    </nav>
+
+    <div class="bg-gray-100 py-20">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">Become a PowerPlay Seller</h1>
+                <p class="text-xl mb-8 text-gray-700">More than half the units sold in our stores are from independent
+                    sellers.</p>
+                <div class="space-x-4">
+                    <button
+                        class="bg-primary hover:bg-[#e68a00] text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg">Sign
+                        up</button>
+                    <span class="text-sm text-gray-600 block mt-2 text-center md:inline">$39.99 a month + selling
+                        fees</span>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <img src="https://m.media-amazon.com/images/G/01/sell/images/prime-boxes/prime-boxes-2.png"
+                    alt="Selling" class="w-full">
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto py-16 px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">How it works</h2>
+        <div class="grid md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold text-gray-200 mb-2">1</div>
+                <h3 class="font-bold text-lg mb-2">Choose a plan</h3>
+                <p class="text-gray-600">Select the plan that is right for your business.</p>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-gray-200 mb-2">2</div>
+                <h3 class="font-bold text-lg mb-2">Create an account</h3>
+                <p class="text-gray-600">You'll need a bank account and ID.</p>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-gray-200 mb-2">3</div>
+                <h3 class="font-bold text-lg mb-2">List products</h3>
+                <p class="text-gray-600">Add your products to the PowerPlay catalog.</p>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-gray-200 mb-2">4</div>
+                <h3 class="font-bold text-lg mb-2">Start selling</h3>
+                <p class="text-gray-600">Reach millions of customers.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

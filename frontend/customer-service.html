@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-secondary text-white px-4 py-3 flex items-center gap-4">
+        <a href="/index.html" class="text-2xl font-bold">Power<span class="text-primary">Play</span></a>
+        <div class="text-sm font-bold ml-4">Customer Service</div>
+    </nav>
+
+    <div class="container mx-auto py-8 px-4 max-w-5xl">
+        <h1 class="text-3xl font-normal mb-2">Hello. What can we help you with?</h1>
+
+        <div class="border-b border-gray-300 mb-8"></div>
+
+        <div class="mb-10">
+            <h2 class="text-xl font-bold mb-4">Some things you can do here</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border border-gray-300 rounded p-4 flex gap-4 cursor-pointer hover:bg-gray-50">
+                    <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center text-2xl">📦</div>
+                    <div>
+                        <h3 class="font-bold">Your Orders</h3>
+                        <p class="text-sm text-gray-600">Track packages<br>Edit or cancel orders</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-300 rounded p-4 flex gap-4 cursor-pointer hover:bg-gray-50">
+                    <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center text-2xl">↩️</div>
+                    <div>
+                        <h3 class="font-bold">Returns & Refunds</h3>
+                        <p class="text-sm text-gray-600">Return or exchange items<br>Print return labels</p>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-300 rounded p-4 flex gap-4 cursor-pointer hover:bg-gray-50">
+                    <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center text-2xl">💻</div>
+                    <div>
+                        <h3 class="font-bold">Digital Services</h3>
+                        <p class="text-sm text-gray-600">Troubleshoot device<br>Manage content</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-xl font-bold mb-4">Browse Help Topics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-blue-600 text-sm">
+                <div class="space-y-2">
+                    <a href="#" class="block hover:underline">Recommended Topics</a>
+                    <a href="#" class="block hover:underline">Shipping & Delivery</a>
+                    <a href="#" class="block hover:underline">Returns & Refunds</a>
+                </div>
+                <div class="space-y-2">
+                    <a href="#" class="block hover:underline">Managing Your Account</a>
+                    <a href="#" class="block hover:underline">Payment, Pricing & Promotions</a>
+                    <a href="#" class="block hover:underline">Devices & Digital Services</a>
+                </div>
+                <div class="space-y-2">
+                    <a href="#" class="block hover:underline">PowerPlay Business</a>
+                    <a href="#" class="block hover:underline">Large Items and Heavy Shipping</a>
+                    <a href="#" class="block hover:underline">Other Topics</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

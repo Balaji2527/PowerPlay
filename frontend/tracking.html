@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Package</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                        green: '#007600',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body class="bg-white font-sans">
+    <nav class="bg-secondary text-white px-4 py-3">
+        <h1 class="text-2xl font-bold">
+            <a href="/index.html" class="hover:text-primary transition-colors">Power<span
+                    class="text-primary">Play</span></a>
+        </h1>
+    </nav>
+
+    <div class="max-w-4xl mx-auto py-10 px-4">
+        <div class="flex justify-between items-start mb-8">
+            <h2 class="text-2xl font-bold text-gray-900">Arriving Tomorrow by 8 PM</h2>
+            <button
+                class="bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-lg px-4 py-1 text-sm shadow-sm">Track
+                Package Updates</button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="md:col-span-2 space-y-8">
+                <!-- Progress Bar -->
+                <div class="relative pt-6">
+                    <div class="flex justify-between text-xs font-bold text-gray-500 mb-2 uppercase tracking-wide">
+                        <span class="text-green">Ordered</span>
+                        <span class="text-green">Shipped</span>
+                        <span class="text-green">Out for Delivery</span>
+                        <span class="text-gray-400">Delivered</span>
+                    </div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-green w-3/4"></div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h3 class="font-bold text-lg mb-4 text-gray-800">Updates</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="text-sm font-bold w-20 text-gray-500">Today</div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-800">5:00 AM</div>
+                                <div class="text-gray-600">Package arrived at a carrier facility.</div>
+                                <div class="text-xs text-gray-500 mt-1">Seattle, WA US</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-sm font-bold w-20 text-gray-500">Yesterday</div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-800">8:30 PM</div>
+                                <div class="text-gray-600">Package left the facility.</div>
+                                <div class="text-xs text-gray-500 mt-1">San Bernardino, CA US</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-1">
+                <div class="border border-gray-200 rounded-lg p-4 text-center">
+                    <img id="tracking-image" src="" alt="Product" class="w-32 mx-auto mb-4 object-contain">
+                    <h4 id="tracking-title"
+                        class="font-bold text-sm mb-2 text-blue-600 hover:underline cursor-pointer line-clamp-2">Product
+                        Title</h4>
+                    <p class="text-xs text-gray-500 mb-4">Sold by PowerPlay.com Services LLC</p>
+                    <button
+                        class="w-full bg-white hover:bg-gray-100 border border-gray-300 rounded shadow-sm py-1 text-sm mb-2">Buy
+                        it again</button>
+                    <a href="/orders.html"
+                        class="block w-full text-center bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded shadow-sm py-1 text-sm text-gray-800 decoration-0">View
+                        order details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/firebase_config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

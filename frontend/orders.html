@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body class="bg-white font-sans">
+    <nav class="bg-secondary text-white px-4 py-3 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">
+            <a href="/index.html" class="hover:text-primary transition-colors">Power<span
+                    class="text-primary">Play</span></a>
+        </h1>
+        <div class="cursor-pointer hover:underline text-sm" onclick="logout()">Sign Out</div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto py-8 px-4">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-3xl font-normal text-gray-800">Your Orders</h2>
+            <div class="w-64">
+                <input type="text" placeholder="Search all orders"
+                    class="w-full border border-gray-300 rounded shadow-sm px-3 py-1.5 focus:ring-primary focus:border-primary">
+            </div>
+        </div>
+
+        <div class="flex gap-6 border-b border-gray-300 pb-1 mb-6 text-sm">
+            <div class="font-bold border-b-2 border-primary pb-1 cursor-pointer">Orders</div>
+            <div class="text-blue-600 hover:text-red-700 hover:underline cursor-pointer">Buy Again</div>
+            <div class="text-blue-600 hover:text-red-700 hover:underline cursor-pointer">Not Yet Shipped</div>
+            <div class="text-blue-600 hover:text-red-700 hover:underline cursor-pointer">Cancelled Orders</div>
+        </div>
+
+        <p class="text-sm text-gray-700 mb-4"><span class="font-bold">0 orders</span> placed in <span
+                class="font-bold bg-gray-100 border border-gray-300 rounded px-2 py-1 text-xs shadow-sm cursor-pointer">past
+                3 months ▾</span></p>
+
+        <div id="orders-container" class="space-y-6">
+            <!-- Orders injected here -->
+            <div class="text-center py-12 text-gray-500">Loading orders...</div>
+        </div>
+    </div>
+
+    <script src="js/firebase_config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

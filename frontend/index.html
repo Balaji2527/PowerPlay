@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerPlay</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                        dark: '#131921',
+                        border: '#D5D9D9',
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body class="bg-gray-50 font-sans flex flex-col min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-dark text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-6">
+            <!-- Logo -->
+            <a href="/index.html" class="flex items-center gap-1 group">
+                <div
+                    class="bg-primary text-dark font-bold text-2xl px-2 py-0.5 rounded-md group-hover:bg-white transition-colors">
+                    P</div>
+                <h1 class="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">PowerPlay</h1>
+            </a>
+
+            <!-- Search -->
+            <div class="flex-1 max-w-3xl hidden sm:flex shadow-sm">
+                <div
+                    class="flex w-full h-11 rounded-full overflow-hidden focus-within:ring-4 focus-within:ring-primary/30 transition-all border border-transparent focus-within:border-primary">
+                    <input type="text" placeholder="Search for products..."
+                        class="w-full px-6 text-black text-[15px] focus:outline-none placeholder-gray-500">
+                    <button
+                        class="bg-primary hover:bg-[#fa8900] px-6 flex items-center justify-center transition-colors">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex flex-col text-right cursor-pointer hover:text-primary transition-colors"
+                    onclick="logout()">
+                    <span class="text-xs text-gray-400">Welcome</span>
+                    <span class="font-bold text-sm" id="user-display">Sign In</span>
+                </div>
+                <a href="/orders.html" class="hidden sm:block hover:text-primary transition-colors">
+                    <div class="text-xs text-gray-400">Your</div>
+                    <div class="font-bold text-sm">Orders</div>
+                </a>
+                <a href="/cart.html"
+                    class="relative flex items-center gap-2 hover:text-primary transition-colors group">
+                    <div class="relative">
+                        <svg class="w-8 h-8 group-hover:scale-110 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-1 -right-1 bg-primary text-dark text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                    </div>
+                    <span class="font-bold text-sm hidden md:block">Cart</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Category Bar -->
+        <div class="bg-[#232F3E] border-t border-gray-700">
+            <div
+                class="container mx-auto px-4 py-2 flex gap-8 text-sm font-medium overflow-x-auto whitespace-nowrap scrollbar-hide text-gray-300">
+                <a href="/todays-deals.html" class="hover:text-white transition-colors">Today's Deals</a>
+                <a href="/customer-service.html" class="hover:text-white transition-colors">Customer Service</a>
+                <a href="/registry.html" class="hover:text-white transition-colors">Registry</a>
+                <a href="/gift-cards.html" class="hover:text-white transition-colors">Gift Cards</a>
+                <a href="/sell.html" class="hover:text-white transition-colors">Sell</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- New Modern Hero -->
+    <div class="relative bg-gray-900 h-[400px] md:h-[500px]">
+        <img src="https://m.media-amazon.com/images/I/71tIrZqybrL._SX3000_.jpg"
+            class="w-full h-full object-cover opacity-60" alt="Hero Background">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent flex items-center">
+            <div class="container mx-auto px-4 text-white">
+                <h2 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">Welcome to<br><span
+                        class="text-primary">PowerPlay</span></h2>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-lg">Discover millions of products with fast
+                    delivery and exclusive deals.</p>
+                <button onclick="document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})"
+                    class="bg-primary text-black font-bold py-3 px-8 rounded-full hover:bg-white transition-all transform hover:scale-105 shadow-lg text-lg cursor-pointer">
+                    Start Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-bold text-gray-800 border-l-4 border-primary pl-4">Trending Now</h3>
+            <a href="/todays-deals.html" class="text-primary font-bold hover:underline">See All Products &rarr;</a>
+        </div>
+
+        <div id="product-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 min-h-[300px]">
+            <!-- Loading State -->
+            <div
+                class="bg-white p-8 animate-pulse rounded-xl shadow-lg col-span-full flex flex-col items-center justify-center text-gray-400">
+                <div class="text-4xl mb-4 animate-bounce">🛍️</div>
+                <div class="text-lg font-medium">Loading your store...</div>
+                <div class="text-sm mt-2 text-gray-400">(If this takes too long, please refresh)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white mt-auto">
+        <div class="bg-[#37475A] py-4 text-center cursor-pointer hover:bg-[#485769]"
+            onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top</div>
+        <div class="container mx-auto py-12 px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+                <div>
+                    <h3 class="font-bold mb-4">Get to Know Us</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:underline">Careers</a></li>
+                        <li><a href="#" class="hover:underline">Blog</a></li>
+                        <li><a href="#" class="hover:underline">About PowerPlay</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Make Money with Us</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="/sell.html" class="hover:underline">Sell products on PowerPlay</a></li>
+                        <li><a href="#" class="hover:underline">Sell on PowerPlay Business</a></li>
+                        <li><a href="#" class="hover:underline">Become an Affiliate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Amazon Payment Products</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:underline">PowerPlay Business Card</a></li>
+                        <li><a href="#" class="hover:underline">Shop with Points</a></li>
+                        <li><a href="/gift-cards.html" class="hover:underline">Reload Your Balance</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Let Us Help You</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="/todays-deals.html" class="hover:underline">PowerPlay and COVID-19</a></li>
+                        <li><a href="/orders.html" class="hover:underline">Your Account</a></li>
+                        <li><a href="/orders.html" class="hover:underline">Your Orders</a></li>
+                        <li><a href="/customer-service.html" class="hover:underline">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-600 py-8 text-center text-xs">
+            <div class="flex justify-center gap-4 mb-2">
+                <a href="#" class="text-gray-200 hover:underline">Conditions of Use</a>
+                <a href="#" class="text-gray-200 hover:underline">Privacy Notice</a>
+                <a href="#" class="text-gray-200 hover:underline">Your Ads Privacy Choices</a>
+            </div>
+            <div>&copy; 1996-2025, PowerPlay.com, Inc. or its affiliates</div>
+        </div>
+    </footer>
+
+    <script src="js/firebase_config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

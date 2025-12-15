@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - PowerPlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                        dark: '#131921',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+
+<body class="bg-gray-50 font-[Inter]">
+    <!-- Navbar -->
+    <nav class="bg-dark text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <a href="/index.html" class="flex items-center gap-1">
+                <div class="bg-primary text-dark font-bold text-2xl px-2 py-0.5 rounded-md">P</div>
+                <h1 class="text-2xl font-bold">PowerPlay Checkout</h1>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Payment Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-md p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Payment Information</h2>
+
+                    <form id="payment-form" class="space-y-6">
+                        <!-- Shipping Address -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4 text-gray-700">Shipping Address</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="John Doe">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="123 Main Street">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="New York">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">ZIP Code</label>
+                                    <input type="text" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="10001">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4 text-gray-700">Payment Method</h3>
+                            <div class="space-y-4">
+                                <label
+                                    class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                                    <input type="radio" name="payment" value="card" checked
+                                        class="w-4 h-4 text-primary">
+                                    <span class="ml-3 font-medium">Credit/Debit Card</span>
+                                </label>
+                                <div class="ml-8 space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+                                        <input type="text" maxlength="19" required
+                                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="1234 5678 9012 3456">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Expiry
+                                                Date</label>
+                                            <input type="text" maxlength="5" required
+                                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="MM/YY">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                                            <input type="text" maxlength="4" required
+                                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="123">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <label
+                                    class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                                    <input type="radio" name="payment" value="upi" class="w-4 h-4 text-primary">
+                                    <span class="ml-3 font-medium">UPI</span>
+                                </label>
+
+                                <label
+                                    class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors">
+                                    <input type="radio" name="payment" value="cod" class="w-4 h-4 text-primary">
+                                    <span class="ml-3 font-medium">Cash on Delivery</span>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Order Summary</h3>
+
+                    <div id="order-items" class="space-y-3 mb-6 max-h-64 overflow-y-auto">
+                        <!-- Order items will be loaded here -->
+                    </div>
+
+                    <div class="border-t pt-4 space-y-2 mb-6">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal (<span id="item-count">0</span> items):</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Shipping:</span>
+                            <span class="text-green-600 font-medium">FREE</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Tax:</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="border-t pt-2 flex justify-between text-xl font-bold text-gray-800">
+                            <span>Total:</span>
+                            <span id="total" class="text-primary">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button id="place-order-btn"
+                        class="w-full bg-primary hover:bg-[#fa8900] text-black font-bold py-3 px-4 rounded-full transition-all transform hover:scale-105 shadow-md mb-3"
+                        onclick="placeOrder()">
+                        Place Order
+                    </button>
+                    <a href="/cart.html"
+                        class="block w-full text-center bg-white hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-full border border-gray-300 transition-colors">
+                        Back to Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 text-center">
+            <div class="text-6xl mb-4">🎉</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Order Placed Successfully!</h2>
+            <p class="text-gray-600 mb-6">Thank you for your purchase.</p>
+            <button onclick="window.location.href='/orders.html'"
+                class="bg-primary hover:bg-[#fa8900] text-black font-bold py-3 px-8 rounded-full transition-all">
+                View Orders
+            </button>
+        </div>
+    </div>
+
+    <script src="js/firebase_config.js"></script>
+    <script>
+        let currentUser = null;
+        let cartItems = [];
+
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                loadCartForCheckout();
+            } else {
+                window.location.href = '/login.html';
+            }
+        });
+
+        async function loadCartForCheckout() {
+            try {
+                const response = await fetch(`/api/cart?userId=${currentUser.uid}`);
+                cartItems = await response.json();
+
+                if (cartItems.length === 0) {
+                    alert('Your cart is empty!');
+                    window.location.href = '/cart.html';
+                    return;
+                }
+
+                renderOrderSummary();
+            } catch (error) {
+                console.error('Error loading cart:', error);
+            }
+        }
+
+        function renderOrderSummary() {
+            const container = document.getElementById('order-items');
+            container.innerHTML = cartItems.map(item => `
+                <div class="flex gap-3 pb-3 border-b border-gray-100">
+                    <img src="${item.productImage}" class="w-16 h-16 object-contain rounded bg-gray-50" alt="${item.productName}">
+                    <div class="flex-1">
+                        <div class="text-sm font-medium text-gray-800 line-clamp-2">${item.productName}</div>
+                        <div class="text-xs text-gray-600">Qty: ${item.quantity}</div>
+                    </div>
+                    <div class="text-sm font-bold text-gray-800">$${item.subtotal.toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
+            const tax = subtotal * 0.1; // 10% tax
+            const total = subtotal + tax;
+
+            document.getElementById('item-count').textContent = itemCount;
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        async function placeOrder() {
+            const form = document.getElementById('payment-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const btn = document.getElementById('place-order-btn');
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            try {
+                const response = await fetch('/api/orders/place-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: currentUser.uid })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('success-modal').classList.remove('hidden');
+                    document.getElementById('success-modal').classList.add('flex');
+                } else {
+                    alert(result.message || 'Failed to place order');
+                    btn.disabled = false;
+                    btn.textContent = 'Place Order';
+                }
+            } catch (error) {
+                console.error('Error placing order:', error);
+                alert('Failed to place order. Please try again.');
+                btn.disabled = false;
+                btn.textContent = 'Place Order';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Deals - PowerPlay</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF9900',
+                        secondary: '#232F3E',
+                        dark: '#131921',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-sans min-h-screen">
+    <!-- Navbar (Simplified) -->
+    <nav class="bg-dark text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <a href="/index.html" class="flex items-center gap-1 group">
+                <div
+                    class="bg-primary text-dark font-bold text-2xl px-2 py-0.5 rounded-md group-hover:bg-white transition-colors">
+                    P</div>
+                <h1 class="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">PowerPlay</h1>
+            </a>
+            <div class="text-sm font-bold hidden sm:block">Today's Deals</div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto py-10 px-4">
+        <!-- Header -->
+        <div class="flex items-end gap-3 mb-8 border-b pb-4">
+            <h1 class="text-4xl font-bold text-gray-900">Deals & Promotions</h1>
+            <span class="text-gray-500 mb-1">Up to 50% off on electronics</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex gap-4 mb-8 overflow-x-auto pb-2 text-sm font-medium">
+            <span class="bg-black text-white px-4 py-2 rounded-full cursor-pointer shadow-md">All Deals</span>
+            <span
+                class="bg-white text-gray-700 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-100 border border-gray-200">Available
+                Now</span>
+            <span
+                class="bg-white text-gray-700 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-100 border border-gray-200">Upcoming</span>
+            <span
+                class="bg-white text-gray-700 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-100 border border-gray-200">Watchlist</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <!-- Mock Deal Items -->
+            <div
+                class="bg-white p-4 rounded-xl shadow hover:shadow-xl cursor-pointer transition-all hover:-translate-y-1 group border border-transparent hover:border-gray-200">
+                <div
+                    class="h-48 bg-gray-100 mb-4 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
+                    <div class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                        LIMITED TIME</div>
+                    <img src="https://m.media-amazon.com/images/I/71bZ+l0eT+L._AC_SL1500_.jpg" alt="Deal"
+                        class="h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="flex gap-2 items-center mb-2">
+                    <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">-20%</span>
+                    <span class="text-red-700 font-bold text-xs">Deal of the Day</span>
+                </div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-lg font-bold">$95.20</span>
+                    <span class="text-xs text-gray-500 line-through">List: $119.00</span>
+                </div>
+                <div class="text-sm text-gray-700 line-clamp-2 leading-tight">Keurig K-Elite Coffee Maker, Single Serve
+                    K-Cup Pod Coffee Brewer</div>
+            </div>
+
+            <div
+                class="bg-white p-4 rounded-xl shadow hover:shadow-xl cursor-pointer transition-all hover:-translate-y-1 group border border-transparent hover:border-gray-200">
+                <div
+                    class="h-48 bg-gray-100 mb-4 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
+                    <img src="https://m.media-amazon.com/images/I/61j3seJjY6L._AC_SL1000_.jpg" alt="Deal"
+                        class="h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="flex gap-2 items-center mb-2">
+                    <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">-50%</span>
+                    <span class="text-red-700 font-bold text-xs">Deal</span>
+                </div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-lg font-bold">$24.99</span>
+                    <span class="text-xs text-gray-500 line-through">$49.99</span>
+                </div>
+                <div class="text-sm text-gray-700 line-clamp-2 leading-tight">Amazon Echo Dot (5th Gen) | Deep Sea Blue
+                </div>
+            </div>
+
+            <div
+                class="bg-white p-4 rounded-xl shadow hover:shadow-xl cursor-pointer transition-all hover:-translate-y-1 group border border-transparent hover:border-gray-200">
+                <div
+                    class="h-48 bg-gray-100 mb-4 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
+                    <img src="https://m.media-amazon.com/images/I/61b91w+wTmL._AC_SL1500_.jpg" alt="Deal"
+                        class="h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="flex gap-2 items-center mb-2">
+                    <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">-15%</span>
+                    <span class="text-red-700 font-bold text-xs">Lightning Deal</span>
+                </div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-lg font-bold">$135.95</span>
+                    <span class="text-xs text-gray-500 line-through">$159.95</span>
+                </div>
+                <div class="text-sm text-gray-700 line-clamp-2 leading-tight">Fitbit Charge 6 Fitness Tracker</div>
+            </div>
+
+            <div
+                class="bg-white p-4 rounded-xl shadow hover:shadow-xl cursor-pointer transition-all hover:-translate-y-1 group border border-transparent hover:border-gray-200">
+                <div
+                    class="h-48 bg-gray-100 mb-4 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
+                    <img src="https://m.media-amazon.com/images/I/51SKmu2G9FL._AC_SL1000_.jpg" alt="Deal"
+                        class="h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="flex gap-2 items-center mb-2">
+                    <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">-10%</span>
+                    <span class="text-red-700 font-bold text-xs">Deal</span>
+                </div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-lg font-bold">$313.20</span>
+                    <span class="text-xs text-gray-500 line-through">$348.00</span>
+                </div>
+                <div class="text-sm text-gray-700 line-clamp-2 leading-tight">Sony WH-1000XM5 Wireless Noise Canceling
+                    Headphones</div>
+            </div>
+
+            <div
+                class="bg-white p-4 rounded-xl shadow hover:shadow-xl cursor-pointer transition-all hover:-translate-y-1 group border border-transparent hover:border-gray-200">
+                <div
+                    class="h-48 bg-gray-100 mb-4 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
+                    <img src="https://m.media-amazon.com/images/I/61-s24-3+LL._AC_MX679_.jpg" alt="Deal"
+                        class="h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="flex gap-2 items-center mb-2">
+                    <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">-30%</span>
+                    <span class="text-red-700 font-bold text-xs">Deal</span>
+                </div>
+                <div class="flex items-baseline gap-1 mb-1">
+                    <span class="text-lg font-bold">$41.99</span>
+                    <span class="text-xs text-gray-500 line-through">$59.99</span>
+                </div>
+                <div class="text-sm text-gray-700 line-clamp-2 leading-tight">Levi's Men's 501 Original Fit Jeans</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
